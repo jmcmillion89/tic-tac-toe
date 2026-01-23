@@ -9,8 +9,8 @@ const gameBoard = (() => {
         return board
     }
 
-    const markBoard = (spot, mark) => {
-        board[spot] = mark
+    const markBoard = (index, mark) => {
+        board[index] = mark
     }
 
     const resetBoard = () => {
@@ -30,11 +30,11 @@ const gameBoard = (() => {
 
      const checkForWinner = () => {
         winningCombo.forEach((combo) => {
-            let a = combo[0]
-            let b = combo[1]
-            let c = combo[2]
+            let a = board[combo[0]]
+            let b = board[combo[1]]
+            let c = board[combo[2]]
             
-            if (board[a] !== '' && board[a] === board[b] && board[b] === board[c]){
+            if (a !== '' && a === b && b === c) {
                 return true
             }
         })
@@ -57,10 +57,21 @@ Declare winner
 
 */
 const gameController = (() => {
+    const createPlayer = (name, mark) => {
+        return {name, mark}
+    }
+
+    const playerOne = createPlayer("Justin", "X")
+    const playerTwo = createPlayer("Computer", "O")
+
+    let currentPlayer = playerOne
+
+    const switchPlayer = () => {
+        currentPlayer = currentPlayer === playerOne ? playerTwo : playerOne
+    }
 
     return {
-
-
+        
     }
 })()
 
@@ -72,3 +83,4 @@ const displayController = (() => {
 
     }
 })
+
