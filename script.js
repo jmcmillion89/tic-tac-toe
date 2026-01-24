@@ -32,7 +32,6 @@ Declare winner
 
 */
 const gameController = (() => {
-    const board = gameBoard.getBoard()
 
     const winningCombo =
     [[0, 1, 2], 
@@ -46,6 +45,7 @@ const gameController = (() => {
      ]
 
      const checkForWinner = () => {
+        const board = gameBoard.getBoard()
         for (combo of winningCombo) {
             let a = board[combo[0]]
             let b = board[combo[1]]
@@ -77,6 +77,7 @@ const gameController = (() => {
     }
 
     const availableSpots = () => {
+        const board = gameBoard.getBoard()
         return board.some((mark) => mark === '')
     }
 
@@ -87,6 +88,7 @@ const gameController = (() => {
             
             if (checkForWinner() === true ) {
                 console.log(`${currentPlayer.name} wins`)
+                gameBoard.resetBoard()
             }
 
             if (availableSpots() !== true) {
@@ -110,8 +112,6 @@ const gameController = (() => {
 // This will only affect the dom.
 const displayController = (() => {
 
-    const board = gameBoard.getBoard()
-
     const startGameBtn = document.querySelector('#start-game')
     startGameBtn.addEventListener('click', () => {
             updateNames()
@@ -122,41 +122,39 @@ const displayController = (() => {
         gameController.updatePlayerName('playerOne', playerOneInput)
         const playerTwoInput = document.querySelector('#player-two').value
         gameController.updatePlayerName('playerTwo', playerTwoInput)
-        hideBoard()
+        // hideBoard()
+        drawBoard()
     }    
 
-    const drawBoard = (() => {
+    const drawBoard = () => {
+        const board = gameBoard.getBoard()
         board.forEach((mark, index) => {
             const newButton = document.createElement('button')
             const container = document.querySelector('.gameboard')
             newButton.classList = 'spot'
             newButton.id = `${index}`
-            console.log(mark)
+            newButton.addEventListener('click', () => {
+                gameController.takeTurn(index)
+                newButton.textContent = board[index]
+            })
             container.appendChild(newButton)
         })
 
-    })();
-
-    const spots = document.querySelectorAll('.spot')
-    spots.forEach((spot) => {
-        spot.addEventListener('click', (e) => {
-            gameController.takeTurn(e.target.id)
-            e.target.textContent = board[e.target.id]
-
-        })
-    })
-
-    const hideBoard = () => {
-        const container = document.querySelector('.gameboard-wrapper')
-        if (container.hidden === false) {
-            container.hidden = true
-        }
-        else {
-            container.hidden = false;
-        }
     }
+    
+    ;
 
-    hideBoard()
+    // const hideBoard = () => {
+    //     const container = document.querySelector('.gameboard-wrapper')
+    //     if (container.hidden === false) {
+    //         container.hidden = true
+    //     }
+    //     else {
+    //         container.hidden = false;
+    //     }
+    // }
+
+    // hideBoard()
 
     return {
         drawBoard
