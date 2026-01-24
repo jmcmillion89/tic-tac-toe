@@ -63,8 +63,8 @@ const gameController = (() => {
         return {name, mark}
     }
 
-    const playerOne = createPlayer("Justin", "X")
-    const playerTwo = createPlayer("Computer", "O")
+    let playerOne;
+    let playerTwo;
 
     let currentPlayer = playerOne
 
@@ -93,6 +93,10 @@ const gameController = (() => {
 
     return {
         takeTurn, 
+        createPlayer,
+        playerOne, 
+        playerTwo,
+
     }
 })()
 
@@ -100,8 +104,17 @@ const gameController = (() => {
 // This will only affect the dom.
 const displayController = (() => {
 
+        const startGameBtn = document.querySelector('#start-game')
+        startGameBtn.addEventListener('click', () => {
+            let playerOneName = document.querySelector('#player-one').value.toString()
+            gameController.playerOne = gameController.createPlayer(playerOneName, 'X')
+            let playerTwoName = document.querySelector('#player-two').value.toString()
+            gameController.playerTwo = gameController.createPlayer(playerTwoName, 'X')
+        })
+    
+
     return {
 
     }
-})
+})()
 

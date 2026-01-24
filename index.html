@@ -5,14 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tic Tac Toe</title>
     <link rel="stylesheet" href="style.css">
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
 </head>
 <body>
     <header>
         <h1>Tic-Tac-Toe</h1>
     </header>
     <div class="gameboard-wrapper">
-        <div class="start-game">Test</div>
+        <div class="start-game">
+                <label for="player-one">Player One Name:</label>
+                <input type="text" name="player-one" id="player-one">
+                <label for="player-two">Player Two Name:</label>
+                <input type="text" name="player-two" id="player-two">
+                <button id="start-game">Start</button>
+        </div>
         <div class="gameboard">
             <div id="spot0"></div>
             <div id="spot1"></div>
