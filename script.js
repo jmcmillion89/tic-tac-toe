@@ -115,7 +115,6 @@ const displayController = (() => {
     const startGameBtn = document.querySelector('#start-game')
     startGameBtn.addEventListener('click', () => {
             updateNames()
-            drawBoard
     })
 
     const updateNames = () => {
@@ -123,6 +122,7 @@ const displayController = (() => {
         gameController.updatePlayerName('playerOne', playerOneInput)
         const playerTwoInput = document.querySelector('#player-two').value
         gameController.updatePlayerName('playerTwo', playerTwoInput)
+        hideBoard()
     }    
 
     const drawBoard = (() => {
@@ -146,8 +146,20 @@ const displayController = (() => {
         })
     })
 
+    const hideBoard = () => {
+        const container = document.querySelector('.gameboard-wrapper')
+        if (container.hidden === false) {
+            container.hidden = true
+        }
+        else {
+            container.hidden = false;
+        }
+    }
+
+    hideBoard()
+
     return {
-        drawBoard,
+        drawBoard
     }
 })()
 

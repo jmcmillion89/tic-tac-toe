@@ -1,3 +1,35 @@
+*  {
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    display: block;
+}
+
 body {
     background-color: lightblue;
+}
+
+
+
+.spot {
+    background-color: green;
+    width: 100px;
+    height: 100px;
+}
+
+.gameboard-wrapper {
+    
+}
+
+.gameboard {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    grid-template-rows: repeat(3, 100px);
+    gap: 1rem;
+}
+
+.spot {
+    font-size: 4rem
 }
