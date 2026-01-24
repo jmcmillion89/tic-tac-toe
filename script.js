@@ -28,8 +28,10 @@ const gameBoard = (() => {
      [2, 4, 6]
      ]
 
+     const availableSpots = board.some((mark) => {return mark === ''})
+
      const checkForWinner = () => {
-        winningCombo.forEach((combo) => {
+        for (combo of winningCombo) {
             let a = board[combo[0]]
             let b = board[combo[1]]
             let c = board[combo[2]]
@@ -37,15 +39,15 @@ const gameBoard = (() => {
             if (a !== '' && a === b && b === c) {
                 return true
             }
-        })
-
+        }
      }
 
     return {
         getBoard, 
         markBoard,
         resetBoard,
-        checkForWinner
+        availableSpots,
+        checkForWinner,
     }
 })()
 
@@ -70,8 +72,29 @@ const gameController = (() => {
         currentPlayer = currentPlayer === playerOne ? playerTwo : playerOne
     }
 
+    letGameOver = false;
+
+    const takeTurn = (index) => {
+        const board = gameBoard.getBoard()
+        if (board[index] === '') {
+            gameBoard.markBoard(index, currentPlayer.mark)
+            
+            if (gameBoard.checkForWinner() === true ) {
+                console.log(`${currentPlayer.name} wins`)
+            }
+
+            if (gameBoard.availableSpots !== true) {
+                console.log('Tied')
+            }
+
+            else {
+                switchPlayer()
+            }
+        }        
+    }
+
     return {
-        
+        takeTurn, 
     }
 })()
 
