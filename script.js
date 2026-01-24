@@ -17,6 +17,23 @@ const gameBoard = (() => {
         board = board.map(() => '')
     }
 
+    return {
+        getBoard, 
+        markBoard,
+        resetBoard,
+    }
+})()
+
+
+/* This will include the players and their choices
+Create players and marks
+Handle rounds
+Declare winner
+
+*/
+const gameController = (() => {
+    const board = gameBoard.getBoard()
+
     const winningCombo =
     [[0, 1, 2], 
      [3, 4, 5], 
@@ -27,8 +44,6 @@ const gameBoard = (() => {
      [0, 4, 8], 
      [2, 4, 6]
      ]
-
-     const availableSpots = board.some((mark) => {return mark === ''})
 
      const checkForWinner = () => {
         for (combo of winningCombo) {
@@ -41,24 +56,6 @@ const gameBoard = (() => {
             }
         }
      }
-
-    return {
-        getBoard, 
-        markBoard,
-        resetBoard,
-        availableSpots,
-        checkForWinner,
-    }
-})()
-
-
-/* This will include the players and their choices
-Create players and marks
-Handle rounds
-Declare winner
-
-*/
-const gameController = (() => {
 
     const updatePlayerName = (playerName, newName) => {
         if (newName !== '') {
@@ -79,16 +76,20 @@ const gameController = (() => {
         currentPlayer = currentPlayer === playerOne ? playerTwo : playerOne
     }
 
+    const availableSpots = () => {
+        return board.some((mark) => mark === '')
+    }
+
     const takeTurn = (index) => {
         const board = gameBoard.getBoard()
         if (board[index] === '') {
             gameBoard.markBoard(index, currentPlayer.mark)
             
-            if (gameBoard.checkForWinner() === true ) {
+            if (checkForWinner() === true ) {
                 console.log(`${currentPlayer.name} wins`)
             }
 
-            if (gameBoard.availableSpots !== true) {
+            if (availableSpots() !== true) {
                 console.log('Tied')
             }
 
