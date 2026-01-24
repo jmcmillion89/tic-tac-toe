@@ -95,8 +95,7 @@ const gameController = (() => {
             else {
                 switchPlayer()
             }
-        } 
-        displayController.drawBoard()       
+        }  
     }
 
     return {
@@ -115,7 +114,7 @@ const displayController = (() => {
     const startGameBtn = document.querySelector('#start-game')
     startGameBtn.addEventListener('click', () => {
             updateNames()
-            drawBoard()
+            drawBoard
     })
 
     const updateNames = () => {
@@ -125,16 +124,26 @@ const displayController = (() => {
         gameController.updatePlayerName('playerTwo', playerTwoInput)
     }    
 
-    const drawBoard = () => {
+    const drawBoard = (() => {
         board.forEach((mark, index) => {
-            const newDiv = document.createElement('div')
+            const newButton = document.createElement('button')
             const container = document.querySelector('.gameboard')
-            newDiv.classList = 'spot'
-            newDiv.id = `${index}`
-            container.appendChild(newDiv)
+            newButton.classList = 'spot'
+            newButton.id = `${index}`
+            console.log(mark)
+            container.appendChild(newButton)
         })
 
-    }
+    })();
+
+    const spots = document.querySelectorAll('.spot')
+    spots.forEach((spot) => {
+        spot.addEventListener('click', (e) => {
+            gameController.takeTurn(e.target.id)
+            e.target.textContent = board[e.target.id]
+
+        })
+    })
 
     return {
         drawBoard,
