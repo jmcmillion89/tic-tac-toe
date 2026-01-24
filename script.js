@@ -59,12 +59,19 @@ Declare winner
 
 */
 const gameController = (() => {
+
+    const updatePlayerName = (playerName, newName) => {
+        if (newName !== '') {
+        playerName === 'playerOne' ? playerOne.name = newName : playerTwo.name = newName
+        }
+    }
+
     const createPlayer = (name, mark) => {
         return {name, mark}
     }
-
-    let playerOne;
-    let playerTwo;
+    
+    let playerOne = createPlayer('Player One', 'X')
+    let playerTwo = createPlayer('Player Two', 'O')
 
     let currentPlayer = playerOne
 
@@ -93,9 +100,9 @@ const gameController = (() => {
 
     return {
         takeTurn, 
-        createPlayer,
         playerOne, 
-        playerTwo,
+        playerTwo, 
+        updatePlayerName,
 
     }
 })()
@@ -104,17 +111,20 @@ const gameController = (() => {
 // This will only affect the dom.
 const displayController = (() => {
 
-        const startGameBtn = document.querySelector('#start-game')
-        startGameBtn.addEventListener('click', () => {
-            let playerOneName = document.querySelector('#player-one').value.toString()
-            gameController.playerOne = gameController.createPlayer(playerOneName, 'X')
-            let playerTwoName = document.querySelector('#player-two').value.toString()
-            gameController.playerTwo = gameController.createPlayer(playerTwoName, 'X')
-        })
-    
+    const startGameBtn = document.querySelector('#start-game')
+    startGameBtn.addEventListener('click', () => {
+            updateNames()
+    })
+
+    const updateNames = () => {
+        const playerOneInput = document.querySelector('#player-one').value
+        gameController.updatePlayerName('playerOne', playerOneInput)
+        const playerTwoInput = document.querySelector('#player-two').value
+        gameController.updatePlayerName('playerTwo', playerTwoInput)
+    }    
 
     return {
-
+        
     }
 })()
 
