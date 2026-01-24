@@ -72,8 +72,6 @@ const gameController = (() => {
         currentPlayer = currentPlayer === playerOne ? playerTwo : playerOne
     }
 
-    letGameOver = false;
-
     const takeTurn = (index) => {
         const board = gameBoard.getBoard()
         if (board[index] === '') {
