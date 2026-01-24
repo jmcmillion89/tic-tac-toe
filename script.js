@@ -14,7 +14,7 @@ const gameBoard = (() => {
     }
 
     const resetBoard = () => {
-        board = board.map(() => "")
+        board = board.map(() => '')
     }
 
     const winningCombo =
