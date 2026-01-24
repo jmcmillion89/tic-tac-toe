@@ -89,6 +89,7 @@ const gameController = (() => {
             if (checkForWinner() === true ) {
                 console.log(`${currentPlayer.name} wins`)
                 gameBoard.resetBoard()
+                displayController.drawBoard()
             }
 
             if (availableSpots() !== true) {
@@ -128,6 +129,8 @@ const displayController = (() => {
 
     const drawBoard = () => {
         const board = gameBoard.getBoard()
+        const container = document.querySelector('.gameboard')
+        container.textContent = ''
         board.forEach((mark, index) => {
             const newButton = document.createElement('button')
             const container = document.querySelector('.gameboard')
