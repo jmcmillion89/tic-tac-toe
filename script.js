@@ -95,13 +95,12 @@ const gameController = (() => {
             else {
                 switchPlayer()
             }
-        }        
+        } 
+        displayController.drawBoard()       
     }
 
     return {
-        takeTurn, 
-        playerOne, 
-        playerTwo, 
+        takeTurn,
         updatePlayerName,
 
     }
@@ -111,9 +110,12 @@ const gameController = (() => {
 // This will only affect the dom.
 const displayController = (() => {
 
+    const board = gameBoard.getBoard()
+
     const startGameBtn = document.querySelector('#start-game')
     startGameBtn.addEventListener('click', () => {
             updateNames()
+            drawBoard()
     })
 
     const updateNames = () => {
@@ -123,8 +125,19 @@ const displayController = (() => {
         gameController.updatePlayerName('playerTwo', playerTwoInput)
     }    
 
+    const drawBoard = () => {
+        board.forEach((mark, index) => {
+            const newDiv = document.createElement('div')
+            const container = document.querySelector('.gameboard')
+            newDiv.classList = 'spot'
+            newDiv.id = `${index}`
+            container.appendChild(newDiv)
+        })
+
+    }
+
     return {
-        
+        drawBoard,
     }
 })()
 
