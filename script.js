@@ -24,13 +24,6 @@ const gameBoard = (() => {
     }
 })()
 
-
-/* This will include the players and their choices
-Create players and marks
-Handle rounds
-Declare winner
-
-*/
 const gameController = (() => {
 
     const winningCombo =
@@ -111,8 +104,6 @@ const gameController = (() => {
     }
 })()
 
-
-// This will only affect the dom.
 const displayController = (() => {
 
     const hideInput = () => {
@@ -124,7 +115,6 @@ const displayController = (() => {
         gameController.updatePlayerName('playerOne', playerOneInput)
         const playerTwoInput = document.querySelector('#player-two').value
         gameController.updatePlayerName('playerTwo', playerTwoInput)
-        // hideBoard()
         drawBoard()
         hideInput()
     }    
@@ -160,8 +150,7 @@ const displayController = (() => {
         else {
             resultsDiv.textContent = `${result} wins!`
         }
-    }
-    
+    }    
 
     return {
         drawBoard, 
