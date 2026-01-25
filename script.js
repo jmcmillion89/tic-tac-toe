@@ -87,13 +87,15 @@ const gameController = (() => {
             gameBoard.markBoard(index, currentPlayer.mark)
             
             if (checkForWinner() === true ) {
-                console.log(`${currentPlayer.name} wins`)
+                displayController.displayResults(currentPlayer.name)
                 gameBoard.resetBoard()
                 displayController.drawBoard()
             }
 
             if (availableSpots() !== true) {
-                console.log('Tied')
+                displayController.displayResults('tied')
+                gameBoard.resetBoard()
+                displayController.drawBoard()
             }
 
             else {
@@ -113,10 +115,9 @@ const gameController = (() => {
 // This will only affect the dom.
 const displayController = (() => {
 
-    const startGameBtn = document.querySelector('#start-game')
-    startGameBtn.addEventListener('click', () => {
-            updateNames()
-    })
+    const hideInput = () => {
+        document.querySelector('div.start-game').style.display = 'none';
+    }
 
     const updateNames = () => {
         const playerOneInput = document.querySelector('#player-one').value
@@ -125,7 +126,13 @@ const displayController = (() => {
         gameController.updatePlayerName('playerTwo', playerTwoInput)
         // hideBoard()
         drawBoard()
+        hideInput()
     }    
+
+    const startGameBtn = document.querySelector('#start-game')
+    startGameBtn.addEventListener('click', () => {
+            updateNames()
+    })
 
     const drawBoard = () => {
         const board = gameBoard.getBoard()
@@ -144,23 +151,21 @@ const displayController = (() => {
         })
 
     }
+
+    const displayResults = (result) => {
+        const resultsDiv = document.querySelector('.game-results')
+        if (result === 'tied') {
+            resultsDiv.textContent = 'Tied'
+        }
+        else {
+            resultsDiv.textContent = `${result} wins!`
+        }
+    }
     
-    ;
-
-    // const hideBoard = () => {
-    //     const container = document.querySelector('.gameboard-wrapper')
-    //     if (container.hidden === false) {
-    //         container.hidden = true
-    //     }
-    //     else {
-    //         container.hidden = false;
-    //     }
-    // }
-
-    // hideBoard()
 
     return {
-        drawBoard
+        drawBoard, 
+        displayResults,
     }
 })()
 
