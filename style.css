@@ -1,25 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Barriecito&display=swap');
+
 *  {
     margin: 0;
     padding: 0;
 }
 
+:root {
+    --bg-color-one: #DDEB9D;
+    --bg-color-two: #A0C878;
+    --bg-color-three: #EB5B00;
+    --text-color: #143D60;
+    --shadow: 1px 1px 5px 0px rgba(0,0,0,0.5);
+}
+
 html {
-    display: block;
+    font-family: "Barriecito", system-ui;;
 }
 
 body {
-    background-color: lightblue;
+    background-color: var(--bg-color-one)
 }
 
+header {
+    display: flex;
+    justify-content: center;
+    background-color: var(--bg-color-three);
+    color: var(--bg-color-one);
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow);
+}
 
+.game-settings {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+
+}
+
+.start-game {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    position: absolute;
+    bottom: 1;
+    right: 0;
+    left: 0;
+    margin-inline: auto;
+    color: var(--text-color);
+}
+
+.start-game input {
+    font-family: "Barriecito", system-ui;
+    outline: none;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--bg-color-two);
+    box-shadow: var(--shadow);
+}
+
+.start-game input:focus {
+    border: 2px solid var(--bg-color-three);
+    background-color: var(--bg-color-one);
+}
+
+.start-game button {
+    font-family: "Barriecito", system-ui;
+    border: none;
+    width: 3rem;
+    border-radius: 5px;
+    background-color: var(--bg-color-three);
+    color: var(--text-color);
+    box-shadow: var(--shadow);
+}
+
+.game-results {
+    text-align: center;
+    font-size: 2rem;
+    height: 3rem;
+    color: var(--text-color);
+}
 
 .spot {
-    background-color: green;
+    font-family: "Barriecito", system-ui;
+    background-color: var(--bg-color-two);
+    color: var(--bg-color-three);
     width: 100px;
     height: 100px;
+    outline: none;
+    border: 1px solid var(--bg-color-one);
+    font-size: 4rem;
+    text-shadow: var(--shadow);
 }
 
 .gameboard-wrapper {
+    display: flex;
+    justify-content: center;
     
 }
 
@@ -27,9 +102,4 @@ body {
     display: grid;
     grid-template-columns: repeat(3, 100px);
     grid-template-rows: repeat(3, 100px);
-    gap: 1rem;
-}
-
-.spot {
-    font-size: 4rem
 }
