@@ -81,25 +81,33 @@ const gameController = (() => {
             
             if (checkForWinner() === true ) {
                 displayController.displayResults(currentPlayer.name)
-                gameBoard.resetBoard()
-                displayController.drawBoard()
             }
 
-            if (availableSpots() !== true) {
+            else if (availableSpots() !== true) {
                 displayController.displayResults('tied')
-                gameBoard.resetBoard()
-                displayController.drawBoard()
             }
 
             else {
                 switchPlayer()
+                displayController.displayTurn(currentPlayer.name)
             }
         }  
+    }
+
+    const restartGame = () => {
+        switchPlayer()
+        const resultsDiv = document.querySelector('.game-results')
+        gameBoard.resetBoard()
+        displayController.drawBoard()
+        resultsDiv.textContent = `${currentPlayer.name}'s Turn`
+
     }
 
     return {
         takeTurn,
         updatePlayerName,
+        currentPlayer, 
+        restartGame
 
     }
 })()
@@ -111,11 +119,13 @@ const displayController = (() => {
     }
 
     const updateNames = () => {
+        const resultsDiv = document.querySelector('.game-results')
         const playerOneInput = document.querySelector('#player-one').value
         gameController.updatePlayerName('playerOne', playerOneInput)
         const playerTwoInput = document.querySelector('#player-two').value
         gameController.updatePlayerName('playerTwo', playerTwoInput)
         drawBoard()
+        resultsDiv.textContent = `${gameController.currentPlayer.name}'s Turn`
         hideInput()
     }    
 
@@ -144,17 +154,30 @@ const displayController = (() => {
 
     const displayResults = (result) => {
         const resultsDiv = document.querySelector('.game-results')
+        const container = document.querySelector('.gameboard');
+        const rematchBtn = document.createElement('button');
+        container.textContent = '';
         if (result === 'tied') {
             resultsDiv.textContent = 'Tied'
         }
         else {
             resultsDiv.textContent = `${result} wins!`
         }
+        rematchBtn.classList.add('rematch-button')
+        rematchBtn.textContent = 'Play Again'
+        rematchBtn.addEventListener('click', () => gameController.restartGame())
+        container.appendChild(rematchBtn)
     }    
+
+    const displayTurn = (name) => {
+        const resultsDiv = document.querySelector('.game-results')
+        resultsDiv.textContent = `${name}'s Turn`
+    }
 
     return {
         drawBoard, 
-        displayResults,
+        displayResults, 
+        displayTurn
     }
 })()
 
