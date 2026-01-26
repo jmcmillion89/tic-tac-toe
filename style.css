@@ -56,6 +56,7 @@ header {
     border-radius: 10px;
     background-color: var(--bg-color-two);
     box-shadow: var(--shadow);
+    padding-left: 1rem;
 }
 
 .start-game input:focus {
@@ -84,8 +85,6 @@ header {
     font-family: "Barriecito", system-ui;
     background-color: var(--bg-color-two);
     color: var(--bg-color-three);
-    width: 100px;
-    height: 100px;
     outline: none;
     border: 1px solid var(--bg-color-one);
     font-size: 4rem;
