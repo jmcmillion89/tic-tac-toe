@@ -72,6 +72,12 @@ header {
     background-color: var(--bg-color-three);
     color: var(--text-color);
     box-shadow: var(--shadow);
+    cursor: pointer;
+}
+
+.start-game button:hover {
+    background-color: var(--text-color);
+    color: var(--bg-color-three);
 }
 
 .game-results {
