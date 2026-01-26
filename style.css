@@ -99,7 +99,27 @@ header {
 }
 
 .gameboard {
+    position: relative;
     display: grid;
     grid-template-columns: repeat(3, 100px);
     grid-template-rows: repeat(3, 100px);
+}
+
+.rematch-button {
+    position: absolute;
+    left: -10px;
+    width: 10ch;
+    border: none;
+    border-radius: 15px;
+    font-family: "Barriecito", system-ui;
+    font-size: 4rem;
+    background-color: var(--bg-color-two);
+    color: var(--bg-color-three);
+    box-shadow: var(--shadow);
+}
+
+.rematch-button:hover {
+    background-color: var(--bg-color-three);
+    color: #A0C878;
+    cursor: pointer;
 }
